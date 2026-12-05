@@ -1,8 +1,10 @@
 # Alphafield — Sistema de Controle de Estoque para Mercearias (Grupo 1)
 
 > **Universidade Federal de Goiás (UFG) — Engenharia de Computação**  
-> **Disciplina:** Programação Orientada a Objetos (POO) | **Docente:** Prof. Marcelo Akira Inuzuka  
-> **Status:** Etapa 1 em execução
+> **Disciplina:** Programação Orientada a Objetos (POO) | **Docente:** Prof. Marcelo Akira 
+> **Status:** Etapa 1 concluída | Etapa 2 em planejamento
+
+
 
 ---
 
@@ -57,6 +59,7 @@ Durante o planejamento, a equipe considerou implementar uma mecânica de rastrea
 
 ## Seção 3 — Divisão de Tarefas e Responsabilidades
 
+
 | Integrante | GitHub | Cargo | Responsabilidades e módulos | Issues (Etapa 1) |
 | :--- | :--- | :--- | :--- | :--- |
 | **Pedro Henrique Machado Benício** | `@phmbenicio` | **Líder (Maintainer)** | Gestão de branches/PRs, `Database.java`, movimentações e `EstoqueController.java`. | `#1`, `#2`, `#3` |
@@ -65,11 +68,13 @@ Durante o planejamento, a equipe considerou implementar uma mecânica de rastrea
 | **João Pedro Moreira Cavalcante** | `@xXJpm4Xx` | **Frontend** | `EstiloVisual.java`, `AlphafieldApp.java`, painel, `PieChart`, `TableView` e modais. | `#7`, `#8`, `#9` |
 | **João Guilherme Passos Rocha de Andrade** | `@52joaog22` | **Backend** | Produto, fornecedor, repositórios e buscas/filtros com `ArrayList`. | `#4`, `#5`, `#6` |
 
-### 3.1. Organização de Entregas e Commits Previstos
+### 3.1. Organização de Entregas e Commits (Etapa 1)
 
-O trabalho é integrado de forma incremental em pequenas entregas. A lista de Pull Requests e commits abaixo serve apenas como referência para a organização das tarefas da Etapa 1, podendo ser ajustada, dividida ou reordenada ao longo do desenvolvimento conforme a necessidade do grupo.
 
-| Entrega | Responsável | PR / commit previsto | Issue(s) |
+O trabalho foi integrado de forma incremental em pequenas entregas. A tabela abaixo resume a organização de Pull Requests e commits utilizados na Etapa 1.
+
+
+| Entrega | Responsável | PR / commit | Issue(s) |
 | --- | --- | --- | --- |
 | Diagrama de classes do domínio e configuração inicial do projeto | Ian / Pedro | PR UML 01; Commit 01 `chore: estrutura inicial e dependências SQLite/ORMLite` | #12, #1 |
 | Sequência de saída de estoque e exceções personalizadas | Pedro / Marcelo | PR UML 02; Commit 02 `feat(exception): cria exceções personalizadas` | #12, #10 |
@@ -85,7 +90,8 @@ O trabalho é integrado de forma incremental em pequenas entregas. A lista de Pu
 | Identidade visual JavaFX | João Pedro | Commit 12 `style(view): cria EstiloVisual` | #7 |
 | Telas JavaFX, painel, tabelas e revisão de integração | João Pedro / Pedro | Commit 13 `feat(view): implementa AlphafieldApp e revisão da Etapa 1` | #8, #9, #3 |
 
-O `TesteSistema.java` base, com testes interativos e validação dos fluxos principais, integra o escopo planejado da **Etapa 1**. As Issues **#14** (refinamentos de filtros e badges) e **#15** (ampliação da suíte de QA com cenários de regressão) seguem planejadas somente para a **Etapa 2**, fora das entregas iniciais listadas acima.
+O `TesteSistema.java` base, com testes interativos e validação dos fluxos principais, foi concluído na **Etapa 1**. As Issues **#14** (refinamentos de filtros e badges) e **#15** (ampliação da suíte de QA com cenários de regressão) seguem abertas para a **Etapa 2**.
+
 
 
 
@@ -119,7 +125,8 @@ Os artefatos detalhados da atividade **[LAB] AT-11-17: Básico de UML com PlantU
 
 ## Fluxo de Branches e Pull Requests
 
-As branches usam os prefixos `feat/`, `fix/` ou `refactoring/` e são integradas à `main` por Pull Request revisado pelo Líder (Maintainer). As issues `#1` a `#13` pertencem à Etapa 1; as issues `#14` e `#15` ficam abertas para a Etapa 2.
+As branches usam os prefixos `feat/`, `fix/` ou `refactoring/` e são integradas à `main` por Pull Request revisado pelo Líder (Maintainer). As issues #1 a #13 (Etapa 1) foram concluídas e integradas à main; as issues #14 e #15 seguem abertas para a Etapa 2.
+
 
 | Branch | Responsável | Principais issues |
 | --- | --- | --- |
