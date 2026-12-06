@@ -1,10 +1,8 @@
 # Alphafield — Sistema de Controle de Estoque para Mercearias (Grupo 1)
 
-> **Universidade Federal de Goiás (UFG) — Engenharia de Computação**  
-> **Disciplina:** Programação Orientada a Objetos (POO) | **Docente:** Prof. Marcelo Akira 
+> **Universidade Federal de Goiás (UFG) — Engenharia de Computação**<br>
+> **Disciplina:** Programação Orientada a Objetos (POO) | **Docente:** Prof. Marcelo Akira Inuzuka<br>
 > **Status:** Etapa 1 concluída | Etapa 2 em planejamento
-
-
 
 ---
 
@@ -59,7 +57,6 @@ Durante o planejamento, a equipe considerou implementar uma mecânica de rastrea
 
 ## Seção 3 — Divisão de Tarefas e Responsabilidades
 
-
 | Integrante | GitHub | Cargo | Responsabilidades e módulos | Issues (Etapa 1) |
 | :--- | :--- | :--- | :--- | :--- |
 | **Pedro Henrique Machado Benício** | `@phmbenicio` | **Líder (Maintainer)** | Gestão de branches/PRs, `Database.java`, movimentações e `EstoqueController.java`. | `#1`, `#2`, `#3` |
@@ -70,9 +67,7 @@ Durante o planejamento, a equipe considerou implementar uma mecânica de rastrea
 
 ### 3.1. Organização de Entregas e Commits (Etapa 1)
 
-
 O trabalho foi integrado de forma incremental em pequenas entregas. A tabela abaixo resume a organização de Pull Requests e commits utilizados na Etapa 1.
-
 
 | Entrega | Responsável | PR / commit | Issue(s) |
 | --- | --- | --- | --- |
@@ -91,9 +86,6 @@ O trabalho foi integrado de forma incremental em pequenas entregas. A tabela aba
 | Telas JavaFX, painel, tabelas e revisão de integração | João Pedro / Pedro | Commit 13 `feat(view): implementa AlphafieldApp e revisão da Etapa 1` | #8, #9, #3 |
 
 O `TesteSistema.java` base, com testes interativos e validação dos fluxos principais, foi concluído na **Etapa 1**. As Issues **#14** (refinamentos de filtros e badges) e **#15** (ampliação da suíte de QA com cenários de regressão) seguem abertas para a **Etapa 2**.
-
-
-
 
 ---
 
@@ -119,14 +111,23 @@ Os artefatos detalhados da atividade **[LAB] AT-11-17: Básico de UML com PlantU
 
 ![Diagrama de Sequência - Saída de Estoque](./docs/uml/imagens/02_uml_pedro_sequencia.png)
 
+---
+
+## Seção 5 — Relatórios Individuais (Etapa 1)
+
+Os relatórios individuais de participação e entregas da Etapa 1 estão disponíveis na pasta [`relatorios/`](./relatorios/):
+
+- [Relatório Individual — Pedro Henrique Machado Benício](./relatorios/RELATORIO_INDIVIDUAL_PEDRO_HENRIQUE.md)
+- [Relatório Individual — Ian Nascimento Santos Costa e Souza](./relatorios/relatorio_individual_ian_nascimento.md)
+- [Relatório Individual — Marcelo Soares Martins](./relatorios/RELATORIO_INDIVIDUAL_MARCELO_SOARES.md)
+- [Relatório Individual — João Pedro Moreira Cavalcante](./relatorios/RELATORIO_INDIVIDUAL_JOAO_PEDRO.md)
+- [Relatório Individual — João Guilherme Passos Rocha de Andrade](./relatorios/RELATORIO_JOAO_GUILHERME.md)
 
 ---
 
-
 ## Fluxo de Branches e Pull Requests
 
-As branches usam os prefixos `feat/`, `fix/` ou `refactoring/` e são integradas à `main` por Pull Request revisado pelo Líder (Maintainer). As issues #1 a #13 (Etapa 1) foram concluídas e integradas à main; as issues #14 e #15 seguem abertas para a Etapa 2.
-
+As branches usam os prefixos `feat/`, `fix/` ou `refactoring/` e são integradas à `main` por Pull Request revisado pelo Líder (Maintainer). As issues `#1` a `#13` (Etapa 1) foram concluídas e integradas à `main`; as issues `#14` e `#15` seguem abertas para a Etapa 2.
 
 | Branch | Responsável | Principais issues |
 | --- | --- | --- |
