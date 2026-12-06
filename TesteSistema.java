@@ -262,7 +262,7 @@ public class TesteSistema {
             Fornecedor fornecedor = teste.cadastrarFornecedor("Fornecedor QA", "QA-01", "");
             Produto produto = teste.cadastrarProduto("A", "Arroz", categoria, fornecedor, 8, 2.5, 2, "31/12/2032");
             Movimentacao entrada = teste.registrarEntrada(produto, 2, "");
-            teste.registrarSaida(produto, 3, "");
+            Movimentacao saida = teste.registrarSaida(produto, 3, "");
             verificar("Entrada e saida", produto.getQuantidade() == 7
                     && teste.listarProdutos().get(0).getQuantidade() == 7
                     && teste.listarMovimentacoes().size() == 2);
@@ -273,6 +273,21 @@ public class TesteSistema {
             esperar(OperacaoNaoPermitidaException.class, () -> teste.estornarMovimentacao(entrada));
             verificar("Rejeicoes preservam saldo e historico", teste.listarProdutos().get(0).getQuantidade() == 7
                     && teste.listarMovimentacoes().size() == 2);
+
+            teste.iniciarSessao("Gerente QA", "qa", "somente-teste", "GERENTE");
+            teste.estornarMovimentacao(entrada);
+            var historico = teste.listarMovimentacoes();
+            verificar("Gerente estorna a entrada e preserva a saida",
+                    teste.listarProdutos().get(0).getQuantidade() == 5
+                    && historico.size() == 1 && historico.get(0).getId() == saida.getId());
+            esperar(OperacaoNaoPermitidaException.class, () -> teste.estornarMovimentacao(entrada));
+            historico = teste.listarMovimentacoes();
+            verificar("Estorno repetido preserva saldo e historico",
+                    teste.listarProdutos().get(0).getQuantidade() == 5
+                    && historico.size() == 1 && historico.get(0).getId() == saida.getId());
+            teste.estornarMovimentacao(saida);
+            verificar("Gerente estorna a saida e recupera o saldo inicial",
+                    teste.listarProdutos().get(0).getQuantidade() == 8 && teste.listarMovimentacoes().isEmpty());
         } finally {
             Database.configurarBanco(bancoMenu);
             if (sessao != null) {
