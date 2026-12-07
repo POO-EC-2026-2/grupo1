@@ -83,6 +83,7 @@ public class AlphafieldApp extends Application {
     private Button botaoCategoriasFornecedores;
     private Button botaoUsuarios;
     private Secao secaoAtiva;
+    private int periodoPainel = 30;
     private NumberFormat moeda = NumberFormat.getCurrencyInstance(Locale.forLanguageTag("pt-BR"));
 
     @Override
@@ -545,7 +546,13 @@ public class AlphafieldApp extends Application {
         trinta.setOnAction(e -> atualizarFiltroMovimentacoes(movimentacoes, 30, tabela, total, vazio, botoes, trinta));
         noventa.setOnAction(e -> atualizarFiltroMovimentacoes(movimentacoes, 90, tabela, total, vazio, botoes, noventa));
         todos.setOnAction(e -> atualizarFiltroMovimentacoes(movimentacoes, 0, tabela, total, vazio, botoes, todos));
-        atualizarFiltroMovimentacoes(movimentacoes, 30, tabela, total, vazio, botoes, trinta);
+        Button inicial = switch (periodoPainel) {
+            case 7 -> sete;
+            case 90 -> noventa;
+            case 0 -> todos;
+            default -> trinta;
+        };
+        inicial.fire();
         card.getChildren().addAll(titulo, filtros, total, tabela, vazio);
         return card;
     }
@@ -553,9 +560,14 @@ public class AlphafieldApp extends Application {
     private void atualizarFiltroMovimentacoes(ArrayList<Movimentacao> movimentacoes, int dias,
             TableView<Movimentacao> tabela, Label total, Label vazio, Button[] botoes,
             Button botaoAtivo) {
-        ArrayList<Movimentacao> filtradas = filtrarMovimentacoesPorPeriodo(movimentacoes, dias);
+        periodoPainel = dias;
+        LocalDate hoje = LocalDate.now();
+        LocalDate inicio = dias == 0 ? null : hoje.minusDays(dias - 1L);
+        ArrayList<Movimentacao> filtradas = filtrarMovimentacoesPorPeriodo(movimentacoes, inicio, hoje);
+        String periodo = inicio == null ? "Todo o histórico"
+                : inicio.format(FORMATADOR_DATA) + " a " + hoje.format(FORMATADOR_DATA);
         tabela.setItems(FXCollections.observableArrayList(filtradas));
-        total.setText("Movimentacoes exibidas: " + filtradas.size());
+        total.setText(periodo + "  |  Movimentações exibidas: " + filtradas.size());
         if (filtradas.isEmpty()) {
             vazio.setText("Nenhuma movimentacao neste periodo.");
         } else {
@@ -568,14 +580,12 @@ public class AlphafieldApp extends Application {
     }
 
     private ArrayList<Movimentacao> filtrarMovimentacoesPorPeriodo(
-            ArrayList<Movimentacao> movimentacoes, int dias) {
+            ArrayList<Movimentacao> movimentacoes, LocalDate limite, LocalDate hoje) {
         ArrayList<Movimentacao> filtradas = new ArrayList<Movimentacao>();
-        LocalDate hoje = LocalDate.now();
-        LocalDate limite = hoje.minusDays(dias - 1L);
         for (Movimentacao movimentacao : movimentacoes) {
-            if (dias == 0) {
+            if (limite == null) {
                 filtradas.add(movimentacao);
-            } else {
+            } else if (movimentacao.getDataHora() != null) {
                 try {
                     LocalDate data = LocalDate.parse(movimentacao.getDataHora(), FORMATADOR_DATA);
                     if (!data.isBefore(limite) && !data.isAfter(hoje)) {
@@ -1485,7 +1495,10 @@ public class AlphafieldApp extends Application {
     }
 
     private String estiloStatus(String status) {
-        if ("Vencido".equals(status) || "Em Falta".equals(status)) {
+        if ("Em Falta".equals(status)) {
+            return EstiloVisual.BADGE_LARANJA;
+        }
+        if ("Vencido".equals(status)) {
             return EstiloVisual.BADGE_VERMELHO;
         }
         if ("Quase em Falta".equals(status)) {

@@ -35,6 +35,8 @@ public class EstiloVisual {
             + " -fx-background-radius: 4; -fx-padding: 3 7 3 7;";
     public static final String BADGE_AMARELO = "-fx-background-color: #FEF3C7; -fx-text-fill: #92400E;"
             + " -fx-background-radius: 4; -fx-padding: 3 7 3 7;";
+    public static final String BADGE_LARANJA = "-fx-background-color: #FFEDD5; -fx-text-fill: #9A3412;"
+            + " -fx-background-radius: 4; -fx-padding: 3 7 3 7;";
     public static final String BADGE_VERMELHO = "-fx-background-color: #FEE2E2; -fx-text-fill: #B91C1C;"
             + " -fx-background-radius: 4; -fx-padding: 3 7 3 7;";
     public static final String BADGE_CINZA = "-fx-background-color: #E2E8F0; -fx-text-fill: #334155;"
