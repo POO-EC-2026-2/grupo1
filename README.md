@@ -2,8 +2,18 @@
 
 > **Universidade Federal de Goiás (UFG) — Engenharia de Computação**<br>
 > **Disciplina:** Programação Orientada a Objetos (POO) | **Docente:** Prof. Marcelo Akira Inuzuka<br>
-> **Status:** Etapa 1 concluída | Etapa 2 em planejamento
+> **Status:** Etapa 1 concluída | Etapa 2 concluída
+---
 
+## Sumário
+
+- [Seção 1 — Introdução](#seção-1--introdução)
+- [Seção 2 — Plano do Projeto](#seção-2--plano-do-projeto)
+- [Seção 3 — Divisão de Tarefas e Responsabilidades](#seção-3--divisão-de-tarefas-e-responsabilidades)
+- [Seção 4 — Modelagem Inicial (UML com PlantUML)](#seção-4--modelagem-inicial-uml-com-plantuml)
+- [Seção 5 — Relatórios Individuais (Etapa 1)](#seção-5--relatórios-individuais-etapa-1)
+- [Fluxo de Branches e Pull Requests](#fluxo-de-branches-e-pull-requests)
+- [Como executar o projeto](#como-executar-o-projeto)
 ---
 
 ## Seção 1 — Introdução
@@ -85,7 +95,14 @@ O trabalho foi integrado de forma incremental em pequenas entregas. A tabela aba
 | Identidade visual JavaFX | João Pedro | Commit 12 `style(view): cria EstiloVisual` | #7 |
 | Telas JavaFX, painel, tabelas e revisão de integração | João Pedro / Pedro | Commit 13 `feat(view): implementa AlphafieldApp e revisão da Etapa 1` | #8, #9, #3 |
 
-O `TesteSistema.java` base, com testes interativos e validação dos fluxos principais, foi concluído na **Etapa 1**. As Issues **#14** (refinamentos de filtros e badges) e **#15** (ampliação da suíte de QA com cenários de regressão) seguem abertas para a **Etapa 2**.
+### 3.2. Organização de Entregas e Commits (Etapa 2)
+
+Na Etapa 2, foram concluídos os refinamentos de interface e a ampliação da suíte de testes de regressão referentes às Issues **#14** e **#15**, integrados à `main` via Pull Requests revisados pelo Líder (Maintainer):
+
+| Entrega | Responsável | PR / commit | Issue(s) |
+| --- | --- | --- | --- |
+| Testes de regressão para estornos do gerente e bloqueio de estorno repetido | Marcelo / Pedro (merge) | PR #38; Commit `33cdeb9` `test: verifica estornos do gerente e repetição de estorno` | #15 |
+| Preservação dos filtros do painel e diferenciação visual de alertas | João Pedro / Pedro (merge) | PR #39; Commit `70018ca` `feat: preserva filtros do painel e distingue alertas` | #14 |
 
 ---
 
@@ -127,7 +144,7 @@ Os relatórios individuais de participação e entregas da Etapa 1 estão dispon
 
 ## Fluxo de Branches e Pull Requests
 
-As branches usam os prefixos `feat/`, `fix/` ou `refactoring/` e são integradas à `main` por Pull Request revisado pelo Líder (Maintainer). As issues `#1` a `#13` (Etapa 1) foram concluídas e integradas à `main`; as issues `#14` e `#15` seguem abertas para a Etapa 2.
+As branches seguem nomenclatura descritiva (`feat/`, `fix/`, `refactoring/` ou `etapa2-`) e são integradas à `main` por Pull Request revisado pelo Líder (Maintainer). Todas as issues planejadas — `#1` a `#13` (Etapa 1) e `#14` a `#15` (Etapa 2) — foram concluídas e integradas à `main`.
 
 | Branch | Responsável | Principais issues |
 | --- | --- | --- |
@@ -136,3 +153,71 @@ As branches usam os prefixos `feat/`, `fix/` ou `refactoring/` e são integradas
 | `feat/produtos-fornecedores` | João Guilherme | #4, #5, #6 |
 | `feat/movimentacoes-controller` | Pedro | #1, #2, #3 |
 | `feat/interface-javafx` | João Pedro | #7, #8, #9 |
+| `etapa2-testes` | Marcelo | #15 |
+| `etapa2-interface` | João Pedro | #14 |
+
+---
+
+## Como executar o projeto
+
+### Pré-requisitos
+
+- **JDK 17 ou superior** (recomenda-se uma distribuição com JavaFX embutido, como **Liberica Full JDK** ou **Azul Zulu FX**, ou um JDK padrão acompanhado do **JavaFX SDK**).
+- As dependências de persistência e log já acompanham o projeto na pasta `+libs/`:
+  - `ormlite-core-6.1.jar`
+  - `ormlite-jdbc-6.1.jar`
+  - `sqlite-jdbc-3.46.0.0.jar`
+  - `slf4j-api-2.0.16.jar`
+  - `slf4j-nop-2.0.16.jar`
+
+### Executando pelo terminal
+
+A partir da pasta raiz `Alphafield/`:
+
+**1. Compilar o projeto**
+
+- **Windows (PowerShell ou CMD):**
+  ```powershell
+  javac -encoding UTF-8 --module-path "CAMINHO_DO_JAVAFX_SDK\lib" --add-modules javafx.controls -cp "+libs/*" -d out exception/*.java model/*.java repository/*.java controller/*.java view/*.java TesteSistema.java
+  ```
+- **Linux / macOS:**
+  ```bash
+  javac -encoding UTF-8 --module-path "/caminho/do/javafx-sdk/lib" --add-modules javafx.controls -cp "+libs/*" -d out exception/*.java model/*.java repository/*.java controller/*.java view/*.java TesteSistema.java
+  ```
+
+> Se o seu JDK já incluir JavaFX (ex.: Liberica Full JDK ou Azul Zulu FX), remova os argumentos `--module-path ... --add-modules javafx.controls` dos comandos acima e abaixo.
+
+**2. Iniciar a aplicação gráfica (`AlphafieldApp`)**
+
+- **Windows (PowerShell ou CMD):**
+  ```powershell
+  java --module-path "CAMINHO_DO_JAVAFX_SDK\lib" --add-modules javafx.controls -cp "out;+libs/*" view.AlphafieldApp
+  ```
+- **Linux / macOS:**
+  ```bash
+  java --module-path "/caminho/do/javafx-sdk/lib" --add-modules javafx.controls -cp "out:+libs/*" view.AlphafieldApp
+  ```
+
+**3. Executar a suíte de testes (`TesteSistema`)**
+
+- **Windows (PowerShell ou CMD):**
+  ```powershell
+  java -cp "out;+libs/*" TesteSistema
+  ```
+- **Linux / macOS:**
+  ```bash
+  java -cp "out:+libs/*" TesteSistema
+  ```
+
+### Executando pelo VS Code ou BlueJ
+
+- **VS Code:** abra a pasta `Alphafield/` com o *Extension Pack for Java* instalado, adicione os arquivos `.jar` de `+libs/` em *Referenced Libraries* (caso não sejam detectados automaticamente) e execute o método `main` de `view/AlphafieldApp.java` (ou `TesteSistema.java`). Se o JDK não incluir JavaFX, configure `"vmArgs": "--module-path \"CAMINHO_DO_JAVAFX_SDK/lib\" --add-modules javafx.controls"` em `.vscode/launch.json`.
+- **BlueJ:** abra a pasta `Alphafield/` como projeto (a pasta `+libs/` é carregada automaticamente), compile as classes e execute `view.AlphafieldApp.main` ou `TesteSistema.main`.
+
+### Como entrar como gerente
+
+Na janela de identificação, preencha **Nome**, **Login** e **Senha**. No primeiro acesso a um banco sem usuários, mude **Perfil inicial** de **OPERADOR** para **GERENTE** e clique em **OK**. Isso cria o primeiro gerente nesse banco.
+
+**Exemplo para a demonstração:** nome `Gerente Demo`, login `gerente.demo`, senha `Demo123!`. São valores de exemplo que você pode cadastrar no primeiro acesso. O projeto não traz um gerente com senha padrão.
+
+Ao reabrir o sistema na mesma pasta, use o login e a senha que você cadastrou. A aplicação lê o perfil salvo no banco local `alphafield.db`. Selecionar GERENTE na tela não promove um operador. Se já existem usuários, entre com uma conta de gerente cadastrada; outro gerente pode criar contas desse perfil na tela de usuários.
