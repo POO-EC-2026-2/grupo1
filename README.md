@@ -11,7 +11,8 @@
 - [Seção 2 — Plano do Projeto](#seção-2--plano-do-projeto)
 - [Seção 3 — Divisão de Tarefas e Responsabilidades](#seção-3--divisão-de-tarefas-e-responsabilidades)
 - [Seção 4 — Modelagem Inicial (UML com PlantUML)](#seção-4--modelagem-inicial-uml-com-plantuml)
-- [Seção 5 — Relatórios Individuais (Etapa 1)](#seção-5--relatórios-individuais-etapa-1)
+- [Seção 5 — Relatórios Individuais (Etapas 1 e 2)](#seção-5--relatórios-individuais-etapas-1-e-2)
+- [Seção 6 — Vídeos da Apresentação](#seção-6--vídeos-da-apresentação)
 - [Fluxo de Branches e Pull Requests](#fluxo-de-branches-e-pull-requests)
 - [Como executar o projeto](#como-executar-o-projeto)
 ---
@@ -59,9 +60,10 @@ Após as aulas práticas de JavaFX com banco de dados, ORM e collections, a equi
 
 Em relação ao ambiente de desenvolvimento, o projeto foi iniciado no **BlueJ**, mas a equipe optou por migrar para o **Visual Studio Code (VS Code)** ao longo do desenvolvimento por oferecer uma visualização mais clara e prática da estrutura de pacotes, classes e integrações com Git.
 
-### 2.4. Melhorias futuras (estornos auditáveis)
+### 2.4. Escopo de estornos (funcionalidade descartada)
 
-Durante o planejamento, a equipe considerou implementar uma mecânica de rastreamento para estornos: em vez de remover o lançamento estornado do histórico, o sistema manteria o registro com a indicação de **quem realizou o estorno** e **qual foi o motivo**, facilitando a conferência posterior das correções. Por questões de prazo nesta etapa, a funcionalidade não entrou no escopo atual e ficou registrada como um aprimoramento futuro caso haja tempo hábil.
+Durante o planejamento inicial, a equipe avaliou implementar uma mecânica de estornos auditáveis em que, em vez de remover o lançamento estornado do histórico, o sistema manteria o registro com a indicação de **quem realizou o estorno** e **qual foi o motivo**. Por decisão de escopo da disciplina, essa funcionalidade **não foi incorporada ao projeto**: o estorno foi encerrado com a reversão transacional do saldo no `EstoqueController` e a remoção do registro estornado, validada pela suíte de testes de regressão na Etapa 2.
+
 
 ---
 
@@ -130,15 +132,48 @@ Os artefatos detalhados da atividade **[LAB] AT-11-17: Básico de UML com PlantU
 
 ---
 
-## Seção 5 — Relatórios Individuais (Etapa 1)
+## Seção 5 — Relatórios Individuais (Etapas 1 e 2)
 
-Os relatórios individuais de participação e entregas da Etapa 1 estão disponíveis na pasta [`relatorios/`](./relatorios/):
+Os relatórios individuais de participação e entregas estão organizados por etapa dentro da pasta [`relatorios/`](./relatorios/).
 
-- [Relatório Individual — Pedro Henrique Machado Benício](./relatorios/RELATORIO_INDIVIDUAL_PEDRO_HENRIQUE.md)
-- [Relatório Individual — Ian Nascimento Santos Costa e Souza](./relatorios/relatorio_individual_ian_nascimento.md)
-- [Relatório Individual — Marcelo Soares Martins](./relatorios/RELATORIO_INDIVIDUAL_MARCELO_SOARES.md)
-- [Relatório Individual — João Pedro Moreira Cavalcante](./relatorios/RELATORIO_INDIVIDUAL_JOAO_PEDRO.md)
-- [Relatório Individual — João Guilherme Passos Rocha de Andrade](./relatorios/RELATORIO_JOAO_GUILHERME.md)
+### 5.1. Relatórios Individuais — Etapa 1
+
+Disponíveis em [`relatorios/etapa-1/`](./relatorios/etapa-1/):
+
+- [Relatório Individual — Pedro Henrique Machado Benício](./relatorios/etapa-1/RELATORIO_INDIVIDUAL_PEDRO_HENRIQUE.md)
+- [Relatório Individual — Ian Nascimento Santos Costa e Souza](./relatorios/etapa-1/relatorio_individual_ian_nascimento.md)
+- [Relatório Individual — Marcelo Soares Martins](./relatorios/etapa-1/RELATORIO_INDIVIDUAL_MARCELO_SOARES.md)
+- [Relatório Individual — João Pedro Moreira Cavalcante](./relatorios/etapa-1/RELATORIO_INDIVIDUAL_JOAO_PEDRO.md)
+- [Relatório Individual — João Guilherme Passos Rocha de Andrade](./relatorios/etapa-1/RELATORIO_JOAO_GUILHERME.md)
+
+### 5.2. Relatórios Individuais — Etapa 2
+
+Disponíveis em [`relatorios/etapa-2/`](./relatorios/etapa-2/):
+
+- [Relatório Individual (Etapa 2) — Pedro Henrique Machado Benício](./relatorios/etapa-2/RELATORIO_INDIVIDUAL_PEDRO_HENRIQUE_ETAPA2.md)
+- [Relatório Individual (Etapa 2) — Ian Nascimento Santos Costa e Souza](./relatorios/etapa-2/RELATORIO_INDIVIDUAL_IAN_NASCIMENTO_ETAPA_2.md)
+- [Relatório Individual (Etapa 2) — Marcelo Soares Martins](./relatorios/etapa-2/RELATORIO_INDIVIDUAL_MARCELO_SOARES_ETAPA_2.md)
+- [Relatório Individual (Etapa 2) — João Pedro Moreira Cavalcante](./relatorios/etapa-2/RELATORIO_INDIVIDUAL_JOAO_PEDRO_ETAPA_2.md)
+- [Relatório Individual (Etapa 2) — João Guilherme Passos Rocha de Andrade](./relatorios/etapa-2/Relatorio_Joao_Guilherme_Etapa_2.md)
+
+---
+
+## Seção 6 — Vídeos da Apresentação
+
+Os vídeos de demonstração do sistema e das contribuições individuais estão hospedados externamente devido ao limite de tamanho de arquivos do GitHub.
+
+### 6.1. Vídeo Completo (Apresentação Geral)
+
+- [Apresentação Completa do Projeto — Grupo 1](https://drive.google.com/file/d/1dN6s722HOa_qPNzVrm7NYta6LAuXn5id/view?usp=drive_link)
+
+### 6.2. Vídeos Individuais
+
+- [Vídeo Individual — Pedro Henrique Machado Benício](https://drive.google.com/file/d/1jyDK1sXvcUsKpvuQjnJIU1Ll8-WTzmNP/view?usp=drive_link)
+- [Vídeo Individual — Ian Nascimento Santos Costa e Souza](https://drive.google.com/file/d/1VyObpUtM32yvsw7vrGMQTLotqMNAnJ8S/view?usp=drive_link)
+- [Vídeo Individual — Marcelo Soares Martins](https://drive.google.com/file/d/1xxXIQRKAXM9b7sfWBsq9odu3lEKep_HJ/view?usp=drive_link)
+- [Vídeo Individual — João Pedro Moreira Cavalcante](https://drive.google.com/file/d/1QiqnK_CnWxWm_muf5nTgGDjhss_QFfNB/view?usp=drive_link)
+- [Vídeo Individual — João Guilherme Passos Rocha de Andrade](https://drive.google.com/file/d/1fSKc3EPhp9ZytUM55sG90lpb6QDGhPpk/view?usp=drive_link)
+
 
 ---
 
